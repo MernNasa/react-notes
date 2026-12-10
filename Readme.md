@@ -109,19 +109,19 @@ Earlier, FBC was called stateless because it could not hold state. After **Hooks
 
 ## Interview Questions
 
-**Q1. What is the difference between FBC and CBC?**
+### Q1. What is the difference between FBC and CBC?
 FBC uses a function and Hooks. CBC uses a class and lifecycle methods.
 
-**Q2. Which one is stateless and which one is stateful?**
+### Q2. Which one is stateless and which one is stateful?
 Traditionally, FBC is stateless and CBC is stateful. But with Hooks, FBC can also have state.
 
-**Q3. Do FBCs support lifecycle methods?**
+### Q3. Do FBCs support lifecycle methods?
 Not directly. They use the `useEffect` Hook for the same purpose.
 
-**Q4. Do CBCs support Hooks?**
+### Q4. Do CBCs support Hooks?
 No, Hooks work only in functional components.
 
-**Q5. Which one is recommended today?**
+### Q5. Which one is recommended today?
 FBC with Hooks.
 
 
