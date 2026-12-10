@@ -442,7 +442,7 @@ const user = { name: "Ravi", age: 25 };
 
 ## Interview Questions
 
-# Q1. Which data types can be rendered directly in JSX?
+### Q1. Which data types can be rendered directly in JSX?
 Strings, numbers, and arrays (of strings, numbers, or JSX elements).
 
 ### Q2. What happens if we render a boolean in JSX?
