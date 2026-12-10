@@ -442,30 +442,30 @@ const user = { name: "Ravi", age: 25 };
 
 ## Interview Questions
 
-**Q1. Which data types can be rendered directly in JSX?**
+# Q1. Which data types can be rendered directly in JSX?
 Strings, numbers, and arrays (of strings, numbers, or JSX elements).
 
-**Q2. What happens if we render a boolean in JSX?**
+### Q2. What happens if we render a boolean in JSX?
 Nothing is displayed. `true` and `false` are ignored by React.
 
-**Q3. Why do `null` and `undefined` render nothing?**
+### Q3. Why do `null` and `undefined` render nothing?
 React treats them as "empty", so it skips them. This is useful for conditional rendering.
 
-**Q4. What happens if we render an object directly in JSX?**
+### Q4. What happens if we render an object directly in JSX?
 React throws an error: "Objects are not valid as a React child".
 
-**Q5. How can we display an object in JSX?**
+### Q5. How can we display an object in JSX?
 Access its properties (`user.name`), use `JSON.stringify(user)`, or loop through it with `Object.entries()`.
 
-**Q6. How do we display a boolean value on the screen?**
+### Q6. How do we display a boolean value on the screen?
 Convert it using `String(value)`, `value.toString()`, or a ternary like `value ? "Yes" : "No"`.
 
-**Q7. Does React render `0`?**
+### Q7. Does React render `0`?
 Yes. `0` is printed on the screen, unlike `false`, `null`, or `undefined`.
 
-**Q8. How does React print an array of strings?**
+### Q8. How does React print an array of strings?
 It prints each item one after another with no spaces or commas.
 
-**Q9. Why do we use `map()` inside JSX?**
+### Q9. Why do we use `map()` inside JSX?
 To convert an array of data into an array of JSX elements, so each item can be rendered as UI.
 
