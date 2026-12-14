@@ -469,3 +469,166 @@ It prints each item one after another with no spaces or commas.
 ### Q9. Why do we use `map()` inside JSX?
 To convert an array of data into an array of JSX elements, so each item can be rendered as UI.
 
+
+# React Props: Notes
+
+## What are props?
+
+**Props** (short for *properties*) are the inputs you pass into a React component, the same way you pass arguments into a function. They let a parent component send data to a child component.
+
+```jsx
+function Greeting(props) {
+  return <h1>Hello, {props.name}!</h1>;
+}
+
+// Usage
+<Greeting name="Asha" />
+```
+
+Output: `Hello, Asha!`
+
+### Destructuring (the common style)
+
+```jsx
+function Greeting({ name, age }) {
+  return <p>{name} is {age} years old.</p>;
+}
+
+<Greeting name="Asha" age={25} />
+```
+
+## Why do we need props?
+
+| Reason | Explanation |
+|---|---|
+| **Reusability** | One component can be used many times with different data. |
+| **Dynamic content** | UI changes based on the values passed in, with no hard-coding. |
+| **Parent → child communication** | Data flows down the component tree. |
+| **Separation of concerns** | The component handles layout; the parent supplies the data. |
+| **Easier testing and maintenance** | A component's output depends only on its inputs. |
+
+### Example: reusability
+
+```jsx
+function Card({ title, description }) {
+  return (
+    <div className="card">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+<Card title="React" description="A UI library" />
+<Card title="Node" description="A JS runtime" />
+```
+
+Without props, you would have to write a separate component for every card.
+
+## Key rules
+
+1. **Props are read-only.** A component must never modify its own props (immutability).
+2. **Data flows one way**: parent to child (unidirectional data flow).
+3. Props can be **any JavaScript value**: strings, numbers, arrays, objects, functions, even other components.
+4. Non-string values go inside curly braces: `age={25}`, `isActive={true}`.
+
+## Special prop: `children`
+
+Whatever you put between a component's opening and closing tags is available as `props.children`.
+
+```jsx
+function Box({ children }) {
+  return <div className="box">{children}</div>;
+}
+
+<Box>
+  <p>Anything can go here</p>
+</Box>
+```
+
+## Default props
+
+Default props are fallback values a component uses for a prop when the parent doesn't pass one (or passes undefined). They keep a component from breaking or showing undefined when an optional prop is missing.
+
+```jsx
+function Button({ label = "Click me" }) {
+  return <button>{label}</button>;
+}
+```
+
+### Things to remember
+
+1. Defaults apply only when the prop is undefined. Passing null, 0, "", or false does not trigger the default.
+
+
+
+## Passing functions as props
+
+Children can notify the parent by calling a function it was given.
+
+```jsx
+function Child({ onSave }) {
+  return <button onClick={onSave}>Save</button>;
+}
+
+function Parent() {
+  const handleSave = () => alert("Saved!");
+  return <Child onSave={handleSave} />;
+}
+```
+
+## Props vs State
+
+| | Props | State |
+|---|---|---|
+| Owned by | Parent component | The component itself |
+| Mutable? | No (read-only) | Yes (via `setState` / `useState`) |
+| Purpose | Pass data in | Manage data that changes over time |
+
+## Quick summary
+
+- Props = inputs to a component.
+- They make components **reusable and dynamic**.
+- They are **read-only** and flow **parent → child**.
+
+
+## What is Hooks in React js
+Hooks are special functions in React that let function components use features like state and lifecycle behavior, which previously only class components could use. They were introduced in React 16.8, and their names always start with use.
+
+#### Types of Hooks in React js
+1. In-built Hooks
+2. custom hooks
+
+### Rules of Hooks
+
+1. Call hooks only at the top level, never inside loops, conditions, or nested functions.
+2. Call hooks only from function components or custom hooks, not regular JavaScript functions.
+
+#### 1. In-Built Hooks
+Built-in hooks (also called inbuilt or predefined hooks) are the hooks that React itself provides, which you import directly from the react package.
+The most commonly used
+1. useState
+2. useEffect
+3. useContext
+4. useRef
+5. useMemo
+6. useCallback
+6. useReducer
+
+#### 2. custom hooks
+Custom hooks are JavaScript functions that you write yourself to reuse stateful logic across multiple components. Their names must start with use, and they can call built-in hooks
+
+#### Why use custom hooks?
+
+1. Reusability: write the logic once and use it in many components.
+2. Cleaner components: move complex logic out of the UI code.
+3. Separation of concerns: UI stays in the component, logic stays in the hook.
+4. Easier testing and maintenance: logic lives in one place.
+
+#### Rules
+
+1. The name must start with use (for example, useFetch) so React can apply the Rules of Hooks.
+2. Follow the Rules of Hooks: call hooks only at the top level of the function.
+3. Each component that calls a custom hook gets its own separate state. Hooks share logic, not data.
+
+#### 
